@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NomadeAI — L'arsenal IA du freelance moderne</title>
+<meta name="description" content="Les meilleurs outils IA pour freelances en 2026. Comparatifs honnêtes, guides pratiques et générateur de prompts 100% gratuit."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08090e;--bg2:#0d0f17;--bg3:#12141f;--surface:#161923;--surface2:#1c2033;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.10);
+  --gold:#f59e0b;--gold2:#fbbf24;
+  --green:#22c55e;--green-bg:rgba(34,197,94,.1);
+  --purple:#8b5cf6;--blue:#3b82f6;
+  --t1:#f1f5f9;--t2:#8b97b0;--t3:#3d4663;
+  --r:12px;--r2:18px;--r3:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-weight:800;line-height:1.15}
+a{text-decoration:none;color:inherit}
+button{font-family:'Inter',sans-serif;cursor:pointer}
+img{display:block;max-width:100%}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.25;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 clamp(1rem,4vw,3rem);background:rgba(8,9,14,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:9px;font-size:1.1rem;font-weight:800}
+.nav-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links a{font-size:.84rem;color:var(--t2);font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--t1)}
+.nav-cta{padding:8px 18px;border-radius:9px;font-size:.82rem;font-weight:700;background:var(--gold);color:#000;border:none;transition:all .2s}
+.nav-cta:hover{background:var(--gold2);box-shadow:0 4px 16px rgba(245,158,11,.3)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px clamp(1rem,5vw,3rem) 60px;overflow:hidden;text-align:center}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(245,158,11,.09) 0%,transparent 65%),radial-gradient(ellipse 40% 30% at 20% 80%,rgba(139,92,246,.04) 0%,transparent 60%)}
+.hero-dots{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 20%,transparent 90%)}
+.hero-inner{position:relative;z-index:1;max-width:820px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);padding:5px 14px;border-radius:100px;font-size:.76rem;font-weight:600;color:var(--gold);margin-bottom:1.75rem;animation:up .5s ease both}
+.bdot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-size:clamp(2.8rem,7.5vw,5.8rem);font-weight:800;letter-spacing:-.04em;margin-bottom:1.25rem;animation:up .5s .07s ease both;background:linear-gradient(180deg,#fff 40%,rgba(255,255,255,.6) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .hi{-webkit-text-fill-color:var(--gold);background:none}
+.hero-sub{font-size:clamp(.95rem,2vw,1.1rem);color:var(--t2);max-width:520px;margin:0 auto 2.25rem;line-height:1.75;animation:up .5s .14s ease both}
+.hero-ctas{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;animation:up .5s .21s ease both}
+.btn-prim{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#000;font-weight:700;font-size:.9rem;padding:12px 24px;border-radius:11px;border:none;transition:all .2s}
+.btn-prim:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,158,11,.35)}
+.btn-sec{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border2);color:var(--t2);font-weight:500;font-size:.9rem;padding:12px 24px;border-radius:11px;background:rgba(255,255,255,.02);transition:all .2s}
+.btn-sec:hover{border-color:rgba(255,255,255,.18);color:var(--t1)}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border);animation:up .5s .28s ease both}
+.stat-n{font-size:1.75rem;font-weight:800;color:var(--gold)}
+.stat-l{font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* BAND */
+.band{position:relative;z-index:1;padding:20px clamp(1rem,4vw,3rem);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.band-lbl{font-size:.7rem;font-weight:600;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.band-items{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.band-item{display:flex;align-items:center;gap:7px;opacity:.4;transition:all .2s;filter:grayscale(30%)}
+.band-item:hover{opacity:.95;filter:none}
+.band-logo-wrap{width:26px;height:26px;border-radius:7px;overflow:hidden;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.band-logo-wrap img{width:20px;height:20px;object-fit:contain}
+.band-name{font-size:.82rem;font-weight:600;color:var(--t2)}
+
+/* SECTION SHELL */
+section{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+.sec-lbl{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.sec-title{font-size:clamp(1.75rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.6rem}
+.sec-sub{color:var(--t2);font-size:.95rem;max-width:480px;line-height:1.7}
+
+/* FILTERS */
+.filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.5rem}
+.filt{padding:6px 15px;border-radius:100px;font-size:.78rem;font-weight:600;border:1px solid var(--border2);background:transparent;color:var(--t2);transition:all .2s}
+.filt.on,.filt:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* TOOL CARDS */
+.tools-sec{padding:80px 0}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.125rem;margin-top:2.25rem}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.6rem;position:relative;overflow:hidden;transition:all .3s}
+.tc:hover{border-color:rgba(245,158,11,.22);transform:translateY(-3px);box-shadow:0 20px 45px rgba(0,0,0,.5)}
+.tc.feat{border-color:rgba(245,158,11,.22);background:linear-gradient(135deg,rgba(245,158,11,.04),var(--surface))}
+
+.tc-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.1rem;gap:.75rem}
+.tc-logo{width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.tc-logo img{width:36px;height:36px;object-fit:contain;border-radius:8px}
+.tc-badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bdg{font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:100px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.bg-gold{background:rgba(245,158,11,.12);color:var(--gold);border:1px solid rgba(245,158,11,.2)}
+.bg-green{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.15)}
+.bg-blue{background:rgba(59,130,246,.1);color:#60a5fa;border:1px solid rgba(59,130,246,.15)}
+.bg-purple{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.15)}
+.bg-comm{font-size:.6rem;background:rgba(34,197,94,.06);color:var(--green);border:1px solid rgba(34,197,94,.1)}
+
+.tc-name{font-size:1.05rem;font-weight:700;margin-bottom:.2rem}
+.tc-cat{font-size:.75rem;color:var(--t3);display:flex;align-items:center;gap:5px;margin-bottom:.7rem}
+.tc-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.tc-desc{font-size:.845rem;color:var(--t2);line-height:1.65;margin-bottom:1rem}
+.tc-rating{display:flex;align-items:center;gap:6px;margin-bottom:.875rem}
+.stars{display:flex;gap:1px}
+.s-on{width:12px;height:12px;fill:var(--gold)}
+.s-off{width:12px;height:12px;fill:var(--t3)}
+.rval{font-size:.78rem;color:var(--t2);font-weight:600}
+.rcnt{font-size:.75rem;color:var(--t3)}
+.tc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:1.1rem}
+.ttag{font-size:.7rem;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.04);color:var(--t2);border:1px solid var(--border)}
+.tc-hr{height:1px;background:var(--border);margin-bottom:1.1rem}
+.tc-foot{display:flex;gap:.625rem;align-items:center}
+.btn-try{flex:1;padding:9px 12px;border-radius:9px;font-size:.8rem;font-weight:700;background:var(--gold);color:#000;border:none;transition:all .2s;text-align:center}
+.btn-try:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-see{padding:9px 14px;border-radius:9px;font-size:.8rem;font-weight:600;border:1px solid var(--border2);color:var(--t2);background:transparent;transition:all .2s;white-space:nowrap}
+.btn-see:hover{border-color:rgba(245,158,11,.3);color:var(--gold)}
+.tc-price{font-size:.72rem;color:var(--t3);margin-top:.5rem;text-align:center}
+.tc-price strong{color:var(--t2)}
+
+/* GENERATOR */
+.gen-sec{padding:80px 0;background:linear-gradient(180deg,transparent,rgba(245,158,11,.018) 40%,transparent)}
+.gen-box{border-radius:var(--r3);overflow:hidden;border:1px solid var(--border2);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(245,158,11,.05);margin-top:2.5rem}
+.gen-bar{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 2rem;background:var(--bg2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.75rem}
+.gen-bar-title{font-size:.97rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.gen-icon{width:28px;height:28px;border-radius:7px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.gen-bar-sub{font-size:.76rem;color:var(--t3);margin-top:2px}
+.free-tag{background:var(--green-bg);color:var(--green);border:1px solid rgba(34,197,94,.2);padding:5px 13px;border-radius:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gen-body{display:grid;grid-template-columns:1fr 1.1fr;background:var(--border)}
+.gen-l{background:var(--surface);padding:1.875rem;display:flex;flex-direction:column;gap:1rem}
+.gen-r{background:var(--bg);padding:1.875rem;display:flex;flex-direction:column}
+.fg label{display:block;font-size:.72rem;font-weight:700;color:var(--t2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.45rem}
+.sw{position:relative}
+.sw::after{content:'▾';position:absolute;right:12px;top:50%;transform:translateY(-55%);color:var(--t3);pointer-events:none;font-size:.85rem;font-weight:700}
+select,input[type=text]{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--t1);padding:10px 14px;border-radius:10px;font-family:'Inter',sans-serif;font-size:.875rem;transition:all .2s;appearance:none;-webkit-appearance:none}
+select:focus,input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,158,11,.1)}
+.btn-gen{padding:12px;background:var(--gold);color:#000;font-weight:800;font-size:.9rem;border:none;border-radius:10px;transition:all .2s;margin-top:.25rem;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.01em}
+.btn-gen:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.3)}
+.out-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.out-lbl{font-size:.72rem;font-weight:700;color:var(--t2);letter-spacing:.07em;text-transform:uppercase}
+.char-c{font-size:.7rem;color:var(--t3);padding:2px 9px;background:var(--surface);border-radius:100px;border:1px solid var(--border)}
+.out-box{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;min-height:200px;font-size:.855rem;color:var(--t2);line-height:1.75;white-space:pre-wrap;word-break:break-word;transition:all .3s;overflow-y:auto}
+.out-box.live{color:var(--t1);border-color:rgba(245,158,11,.2)}
+.out-ph{color:var(--t3);font-style:italic;font-size:.83rem}
+.out-acts{display:flex;gap:.5rem;margin-top:.875rem;flex-wrap:wrap}
+.btn-copy,.btn-regen{display:flex;align-items:center;gap:5px;padding:8px 14px;border-radius:8px;font-size:.77rem;font-weight:600;border:1px solid var(--border2);color:var(--t2);background:var(--surface);transition:all .2s}
+.btn-copy:hover,.btn-regen:hover{border-color:rgba(245,158,11,.35);color:var(--gold)}
+.btn-copy.ok{background:var(--green-bg);border-color:rgba(34,197,94,.25);color:var(--green)}
+.ecap{background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(245,158,11,.02));border:1px solid rgba(245,158,11,.15);border-radius:12px;padding:1.2rem;margin-top:1rem}
+.ecap h4{font-size:.9rem;font-weight:700;margin-bottom:.35rem}
+.ecap p{font-size:.8rem;color:var(--t2);margin-bottom:.875rem;line-height:1.55}
+.erow{display:flex;gap:6px}
+.erow input{flex:1;padding:9px 12px;background:var(--bg3);border:1px solid var(--border2);color:var(--t1);border-radius:8px;font-size:.82rem;font-family:'Inter',sans-serif}
+.erow input:focus{outline:none;border-color:var(--gold)}
+.erow button{padding:9px 15px;background:var(--gold);color:#000;border:none;border-radius:8px;font-weight:700;font-size:.8rem;white-space:nowrap;transition:all .2s}
+.erow button:hover{background:var(--gold2)}
+
+/* COMPARE */
+.cmp-sec{padding:80px 0;background:var(--bg2)}
+.tbl-wrap{overflow-x:auto;margin-top:2.25rem;border-radius:var(--r2);border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+table{width:100%;border-collapse:collapse;min-width:660px}
+thead tr{background:rgba(255,255,255,.02)}
+th{padding:13px 16px;font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child{color:var(--t1)}
+tbody tr{border-bottom:1px solid var(--border);transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+tbody tr.best-r{background:rgba(245,158,11,.04)}
+td{padding:12px 16px;font-size:.855rem;color:var(--t2);vertical-align:middle}
+td:first-child{color:var(--t1);font-weight:600}
+.td-app{display:flex;align-items:center;gap:8px}
+.td-logo{width:26px;height:26px;border-radius:7px;overflow:hidden;background:var(--bg3);border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.td-logo img{width:18px;height:18px;object-fit:contain;border-radius:3px}
+.best-t{font-size:.6rem;font-weight:800;color:var(--gold);background:rgba(245,158,11,.12);padding:2px 7px;border-radius:100px;border:1px solid rgba(245,158,11,.2);margin-left:5px;text-transform:uppercase;letter-spacing:.06em}
+.ck{color:var(--green);font-weight:700}
+.xx{color:#f43f5e;font-weight:700}
+.pt{color:var(--gold);font-weight:700}
+.pv{color:var(--gold);font-weight:700}
+.sc{font-weight:800;color:var(--t1)}
+.mbtn{padding:5px 12px;background:var(--gold);color:#000;font-size:.72rem;font-weight:700;border:none;border-radius:6px;white-space:nowrap;transition:all .2s}
+.mbtn:hover{background:var(--gold2)}
+.mbtn-g{padding:5px 12px;background:transparent;color:var(--t2);font-size:.72rem;font-weight:600;border:1px solid var(--border2);border-radius:6px;white-space:nowrap;transition:all .2s}
+.mbtn-g:hover{border-color:rgba(245,158,11,.3);color:var(--gold)}
+
+/* BLOG */
+.blog-sec{padding:80px 0}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.125rem;margin-top:2.25rem}
+.bc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .3s;display:block}
+.bc:hover{border-color:rgba(245,158,11,.2);transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.bc-img{height:164px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.bc-gr{position:absolute;inset:0}
+.bc-logos{display:flex;align-items:center;gap:6px;z-index:1;position:relative}
+.bc-chip{width:50px;height:50px;border-radius:13px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.bc-chip img{width:30px;height:30px;object-fit:contain;border-radius:6px}
+.bc-vs{font-size:.7rem;font-weight:800;color:rgba(255,255,255,.3)}
+.bc-body{padding:1.35rem}
+.bc-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem}
+.bc-title{font-size:.97rem;font-weight:700;margin-bottom:.45rem;line-height:1.4;color:var(--t1)}
+.bc-excerpt{font-size:.8rem;color:var(--t2);margin-bottom:.875rem;line-height:1.6}
+.bc-foot{display:flex;align-items:center;justify-content:space-between}
+.bc-read{font-size:.73rem;color:var(--t3)}
+.bc-arr{color:var(--gold);font-size:.85rem;transition:transform .2s}
+.bc:hover .bc-arr{transform:translateX(4px)}
+
+/* NEWSLETTER */
+.nl-sec{padding:80px clamp(1rem,4vw,3rem)}
+.nl-box{max-width:1180px;margin:0 auto;background:var(--surface);border:1px solid rgba(245,158,11,.15);border-radius:28px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;overflow:hidden}
+.nl-box::before{content:'';position:absolute;top:-100px;right:-100px;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.06),transparent 70%);pointer-events:none}
+.nl-box h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.6rem}
+.nl-box p{color:var(--t2);font-size:.9rem;line-height:1.7}
+.nl-perks{list-style:none;margin-top:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.nl-perks li{font-size:.845rem;color:var(--t2);display:flex;align-items:center;gap:7px}
+.nl-perks li::before{content:'✓';color:var(--green);font-weight:800;font-size:.8rem}
+.nl-form{display:flex;flex-direction:column;gap:.75rem}
+.nl-in{padding:12px 16px;background:var(--bg3);border:1px solid var(--border2);color:var(--t1);border-radius:10px;font-size:.9rem;font-family:'Inter',sans-serif;transition:all .2s}
+.nl-in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,158,11,.1)}
+.nl-btn{padding:12px;background:var(--gold);color:#000;font-weight:800;font-size:.9rem;border:none;border-radius:10px;transition:all .2s}
+.nl-btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.3)}
+.nl-note{font-size:.72rem;color:var(--t3);text-align:center}
+.sp{display:flex;align-items:center;gap:.75rem;margin-top:1.25rem}
+.sp-faces{display:flex}
+.sp-face{width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);background:var(--bg3);margin-left:-7px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.sp-face:first-child{margin-left:0}
+.sp-txt{font-size:.78rem;color:var(--t2)}
+.sp-txt strong{color:var(--t1)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:55px clamp(1rem,4vw,3rem) 28px}
+.ft-in{max-width:1180px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.ft-logo{display:flex;align-items:center;gap:8px;font-size:1.1rem;font-weight:800;margin-bottom:.75rem}
+.ft-logo span{color:var(--gold)}
+.ft-logo-icon{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.ft-about{font-size:.82rem;color:var(--t2);line-height:1.7;max-width:250px;margin-bottom:1.1rem}
+.ft-socials{display:flex;gap:.5rem}
+.soc{width:32px;height:32px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s;color:var(--t2)}
+.soc:hover{border-color:rgba(245,158,11,.3);color:var(--gold);transform:translateY(-2px)}
+.ft-col h5{font-size:.8rem;font-weight:700;margin-bottom:.75rem;color:var(--t1)}
+.ft-links{list-style:none}
+.ft-links li{margin-bottom:.45rem}
+.ft-links a{font-size:.8rem;color:var(--t3);transition:color .2s}
+.ft-links a:hover{color:var(--t1)}
+.ft-bottom{border-top:1px solid var(--border);padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.ft-copy{font-size:.75rem;color:var(--t3)}
+.ft-affil{font-size:.7rem;color:var(--t3);max-width:380px;text-align:right;line-height:1.5}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--surface2);border:1px solid rgba(245,158,11,.25);color:var(--t1);padding:10px 16px;border-radius:10px;font-size:.82rem;font-weight:500;transform:translateY(14px);opacity:0;transition:all .3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#toast.show{transform:none;opacity:1}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:920px){.gen-body{grid-template-columns:1fr}.nl-box{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+@media(max-width:580px){.hero h1{font-size:2.6rem}.tools-grid,.blog-grid{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr}.hero-stats{gap:1.5rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    Nomade<span>AI</span>
+  </div>
+  <div class="nav-links">
+    <a href="#outils">Outils</a>
+    <a href="#generator">Générateur</a>
+    <a href="#blog">Blog</a>
+    <a href="#compare">Comparatifs</a>
+  </div>
+  <button class="nav-cta" onclick="go('#generator')">Essayer gratuitement →</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="bdot"></div> Mis à jour · Février 2026 · 40+ outils testés</div>
+    <h1>L'arsenal <span class="hi">IA</span> du<br/>freelance moderne</h1>
+    <p class="hero-sub">Comparatifs honnêtes, guides pratiques et générateur de prompts 100&nbsp;% gratuit. Tout ce qu'il faut pour travailler plus vite et gagner plus.</p>
+    <div class="hero-ctas">
+      <button class="btn-prim" onclick="go('#outils')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Explorer les outils
+      </button>
+      <button class="btn-sec" onclick="go('#generator')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Générateur de prompts gratuit
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">40+</div><div class="stat-l">Outils testés</div></div>
+      <div><div class="stat-n">12k</div><div class="stat-l">Abonnés</div></div>
+      <div><div class="stat-n">100%</div><div class="stat-l">Indépendant</div></div>
+      <div><div class="stat-n">€0</div><div class="stat-l">Outil gratuit</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER BAND -->
+<div class="band">
+  <span class="band-lbl">Partenaires</span>
+  <div class="band-items">
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/jasper.ai" alt="Jasper" onerror="this.parentNode.innerHTML='✍️'"/></div><span class="band-name">Jasper AI</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/notion.so" alt="Notion" onerror="this.parentNode.innerHTML='📝'"/></div><span class="band-name">Notion</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/canva.com" alt="Canva" onerror="this.parentNode.innerHTML='🎨'"/></div><span class="band-name">Canva</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/openai.com" alt="OpenAI" onerror="this.parentNode.innerHTML='🤖'"/></div><span class="band-name">OpenAI</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/elevenlabs.io" alt="ElevenLabs" onerror="this.parentNode.innerHTML='🔊'"/></div><span class="band-name">ElevenLabs</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/zapier.com" alt="Zapier" onerror="this.parentNode.innerHTML='⚡'"/></div><span class="band-name">Zapier</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/midjourney.com" alt="Midjourney" onerror="this.parentNode.innerHTML='🖼'"/></div><span class="band-name">Midjourney</span></div>
+    <div class="band-item"><div class="band-logo-wrap"><img src="https://logo.clearbit.com/github.com" alt="GitHub" onerror="this.parentNode.innerHTML='💻'"/></div><span class="band-name">Copilot</span></div>
+  </div>
+</div>
+
+<!-- OUTILS -->
+<section id="outils" class="tools-sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-lbl">🔧 Sélection 2026</div>
+      <h2 class="sec-title">Meilleurs outils IA<br/>pour freelances</h2>
+      <p class="sec-sub">Testés sur de vrais projets clients. Prix, fonctionnalités et rapport qualité/prix évalués objectivement.</p>
+      <div class="filters">
+        <button class="filt on" onclick="filt(this,'all')">Tous</button>
+        <button class="filt" onclick="filt(this,'redac')">✍️ Rédaction</button>
+        <button class="filt" onclick="filt(this,'design')">🎨 Design</button>
+        <button class="filt" onclick="filt(this,'produc')">⚡ Productivité</button>
+        <button class="filt" onclick="filt(this,'dev')">💻 Dev</button>
+        <button class="filt" onclick="filt(this,'auto')">🔄 Automatisation</button>
+        <button class="filt" onclick="filt(this,'audio')">🔊 Audio</button>
+      </div>
+    </div>
+    <div class="tools-grid" id="tGrid">
+
+      <!-- JASPER -->
+      <div class="tc feat rv" data-c="redac">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/jasper.ai" alt="Jasper AI" onerror="this.parentNode.innerHTML='✍️'"/></div>
+          <div class="tc-badges"><span class="bdg bg-gold">⭐ Top Choix</span><span class="bdg bg-comm">30% récurrent</span></div>
+        </div>
+        <div class="tc-name">Jasper AI</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Rédaction IA · Copywriting</div>
+        <div class="tc-desc">Le standard pour la rédaction IA professionnelle. Templates, mode SEO, brand voice et API. Parfait pour les freelances qui produisent du contenu en volume.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.8</span><span class="rcnt">· 2 400 avis</span></div>
+        <div class="tc-tags"><span class="ttag">Templates</span><span class="ttag">SEO Mode</span><span class="ttag">Brand Voice</span><span class="ttag">API</span><span class="ttag">30 langues</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('jasper')">Essai gratuit 7 jours →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">À partir de <strong>39€/mois</strong></div>
+      </div>
+
+      <!-- NOTION -->
+      <div class="tc rv" data-c="produc">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/notion.so" alt="Notion" onerror="this.parentNode.innerHTML='📝'"/></div>
+          <div class="tc-badges"><span class="bdg bg-gold">Favori</span><span class="bdg bg-comm">50% 1ère année</span></div>
+        </div>
+        <div class="tc-name">Notion AI</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Productivité · Gestion projet</div>
+        <div class="tc-desc">L'IA intégrée à votre espace de travail. Résumez des réunions, créez des templates, organisez vos projets clients avec une efficacité redoutable au quotidien.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-off" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.7</span><span class="rcnt">· 8 100 avis</span></div>
+        <div class="tc-tags"><span class="ttag">IA intégrée</span><span class="ttag">Bases de données</span><span class="ttag">Templates</span><span class="ttag">Collaboration</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('notion')">Démarrer gratuit →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">Gratuit · Plus à <strong>10€/mois</strong></div>
+      </div>
+
+      <!-- CANVA -->
+      <div class="tc rv" data-c="design">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/canva.com" alt="Canva" onerror="this.parentNode.innerHTML='🎨'"/></div>
+          <div class="tc-badges"><span class="bdg bg-green">Gratuit</span><span class="bdg bg-comm">25% récurrent</span></div>
+        </div>
+        <div class="tc-name">Canva Pro</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Design IA · Création visuelle</div>
+        <div class="tc-desc">Magic Design, Text to Image, 100M+ templates IA. Le must-have des graphistes et marketeurs freelances qui veulent aller vite sans sacrifier la qualité.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-off" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.5</span><span class="rcnt">· 15 000 avis</span></div>
+        <div class="tc-tags"><span class="ttag">Magic Design</span><span class="ttag">Text to Image</span><span class="ttag">Brand Kit</span><span class="ttag">Collaboration</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('canva')">Essai Pro 30 jours →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">Gratuit · Pro à <strong>15€/mois</strong></div>
+      </div>
+
+      <!-- OPENAI -->
+      <div class="tc rv" data-c="redac dev">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/openai.com" alt="OpenAI" onerror="this.parentNode.innerHTML='🤖'"/></div>
+          <div class="tc-badges"><span class="bdg bg-blue">Nouveau</span><span class="bdg bg-comm">20% récurrent</span></div>
+        </div>
+        <div class="tc-name">ChatGPT / OpenAI</div>
+        <div class="tc-cat"><div class="tc-dot"></div>IA généraliste · API</div>
+        <div class="tc-desc">Le modèle le plus polyvalent du marché. Rédaction, code, vision, analyse de données. L'outil couteau-suisse indispensable de tout freelance ambitieux.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.9</span><span class="rcnt">· 32 000 avis</span></div>
+        <div class="tc-tags"><span class="ttag">GPT-4o</span><span class="ttag">Vision</span><span class="ttag">Code</span><span class="ttag">API</span><span class="ttag">DALL·E 3</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('openai')">Commencer →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">Gratuit · Plus à <strong>20€/mois</strong></div>
+      </div>
+
+      <!-- MIDJOURNEY -->
+      <div class="tc rv" data-c="design">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/midjourney.com" alt="Midjourney" onerror="this.parentNode.innerHTML='🖼'"/></div>
+          <div class="tc-badges"><span class="bdg bg-purple">Tendance</span><span class="bdg bg-comm">35% récurrent</span></div>
+        </div>
+        <div class="tc-name">Midjourney</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Génération d'images IA</div>
+        <div class="tc-desc">Le meilleur générateur d'images IA pour créatifs. Qualité artistique inégalée pour illustrations, moodboards, identités visuelles et créations conceptuelles.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.8</span><span class="rcnt">· 6 200 avis</span></div>
+        <div class="tc-tags"><span class="ttag">V6</span><span class="ttag">Style Reference</span><span class="ttag">Inpainting</span><span class="ttag">4K</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('midjourney')">Commencer →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">À partir de <strong>10$/mois</strong></div>
+      </div>
+
+      <!-- ELEVENLABS -->
+      <div class="tc rv" data-c="audio redac">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/elevenlabs.io" alt="ElevenLabs" onerror="this.parentNode.innerHTML='🔊'"/></div>
+          <div class="tc-badges"><span class="bdg bg-blue">Hot 🔥</span><span class="bdg bg-comm">40% récurrent</span></div>
+        </div>
+        <div class="tc-name">ElevenLabs</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Voix IA · Audio · Podcast</div>
+        <div class="tc-desc">Transformez vos textes en audio ultra-réaliste. Clonage de voix, 29 langues, voix émotionnelles. Idéal pour podcasts, cours en ligne et contenus vidéo clients.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.8</span><span class="rcnt">· 3 800 avis</span></div>
+        <div class="tc-tags"><span class="ttag">Voice Cloning</span><span class="ttag">29 langues</span><span class="ttag">API</span><span class="ttag">Dubbing</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('elevenlabs')">Essai gratuit →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">Gratuit · Starter à <strong>5€/mois</strong></div>
+      </div>
+
+      <!-- ZAPIER -->
+      <div class="tc rv" data-c="auto produc">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/zapier.com" alt="Zapier" onerror="this.parentNode.innerHTML='⚡'"/></div>
+          <div class="tc-badges"><span class="bdg bg-gold">Indispensable</span><span class="bdg bg-comm">20% récurrent</span></div>
+        </div>
+        <div class="tc-name">Zapier</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Automatisation · No-code</div>
+        <div class="tc-desc">Connectez tous vos outils IA entre eux sans coder. Automatisez la prospection, devis et relances clients. Le must-have pour récupérer 10h/semaine.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-off" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.4</span><span class="rcnt">· 5 200 avis</span></div>
+        <div class="tc-tags"><span class="ttag">7 000+ apps</span><span class="ttag">No-code</span><span class="ttag">AI Steps</span><span class="ttag">Webhooks</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('zapier')">Essai gratuit →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">Gratuit · Starter à <strong>19€/mois</strong></div>
+      </div>
+
+      <!-- GITHUB COPILOT -->
+      <div class="tc rv" data-c="dev">
+        <div class="tc-head">
+          <div class="tc-logo"><img src="https://logo.clearbit.com/github.com" alt="GitHub" onerror="this.parentNode.innerHTML='💻'"/></div>
+          <div class="tc-badges"><span class="bdg bg-blue">Dev</span><span class="bdg bg-comm">15% récurrent</span></div>
+        </div>
+        <div class="tc-name">GitHub Copilot</div>
+        <div class="tc-cat"><div class="tc-dot"></div>Assistant code IA</div>
+        <div class="tc-desc">L'assistant IA plébiscité par les développeurs. Complétion de code intelligente, génération de fonctions entières, debug et documentation automatique dans votre IDE.</div>
+        <div class="tc-rating"><div class="stars"><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-on" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="s-off" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="rval">4.6</span><span class="rcnt">· 12 000 avis</span></div>
+        <div class="tc-tags"><span class="ttag">VS Code</span><span class="ttag">JetBrains</span><span class="ttag">Chat IA</span><span class="ttag">Multi-lang</span></div>
+        <div class="tc-hr"></div>
+        <div class="tc-foot"><button class="btn-try" onclick="affil('github')">Essai 30 jours →</button><button class="btn-see">Test complet</button></div>
+        <div class="tc-price">À partir de <strong>10$/mois</strong></div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="rv">
+      <button class="btn-sec">Voir les 40+ outils →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section id="generator" class="gen-sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-lbl">⚡ Outil gratuit</div>
+      <h2 class="sec-title">Générateur de prompts IA<br/>pour freelances</h2>
+      <p class="sec-sub">Créez des prompts ultra-optimisés adaptés à votre métier et objectif précis en 30 secondes.</p>
+    </div>
+    <div class="gen-box rv">
+      <div class="gen-bar">
+        <div>
+          <div class="gen-bar-title"><div class="gen-icon">⚡</div>Générateur de Prompts Pro</div>
+          <div class="gen-bar-sub">Paramétrez en 4 clics · Résultats instantanés · Copiez et utilisez</div>
+        </div>
+        <div class="free-tag">✓ 100% Gratuit</div>
+      </div>
+      <div class="gen-body">
+        <div class="gen-l">
+          <div class="fg"><label>👤 Votre métier</label><div class="sw"><select id="metier"><option value="">Choisissez votre métier...</option><option value="graphiste">🎨 Graphiste / Directeur artistique</option><option value="redacteur">✍️ Rédacteur / Copywriter</option><option value="developpeur">💻 Développeur / Dev web</option><option value="consultant">🎯 Consultant / Coach</option><option value="photographe">📷 Photographe / Vidéaste</option><option value="marketeur">📈 Marketeur / Growth hacker</option><option value="formateur">📚 Formateur / Créateur de contenu</option></select></div></div>
+          <div class="fg"><label>🎯 Objectif</label><div class="sw"><select id="objectif"><option value="">Choisissez votre objectif...</option><option value="prospection">🚀 Email de prospection</option><option value="devis">💶 Devis / Proposition commerciale</option><option value="contenu">📝 Créer du contenu</option><option value="presentation">🎤 Présentation client</option><option value="automatiser">⚙️ Automatiser un process</option><option value="idees">💡 Générer des idées</option><option value="analyse">🔍 Analyser un brief</option><option value="onboarding">🤝 Onboarding client</option></select></div></div>
+          <div class="fg"><label>🎚️ Ton</label><div class="sw"><select id="ton"><option value="pro">Professionnel &amp; expert</option><option value="warm">Chaleureux &amp; humain</option><option value="sharp">Percutant &amp; direct</option><option value="creative">Créatif &amp; original</option><option value="edu">Pédagogique &amp; clair</option></select></div></div>
+          <div class="fg"><label>➕ Contexte (optionnel)</label><input type="text" id="ctx" placeholder="Ex: client SaaS B2B, budget 5k€, deadline 2 semaines..."/></div>
+          <button class="btn-gen" onclick="generate()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Générer mon prompt
+          </button>
+        </div>
+        <div class="gen-r">
+          <div class="out-top"><span class="out-lbl">📋 Votre prompt optimisé</span><span class="char-c" id="cc">0 chars</span></div>
+          <div class="out-box" id="outbox"><span class="out-ph">Votre prompt personnalisé apparaîtra ici…<br/><br/>Sélectionnez votre métier et objectif, puis cliquez sur <strong style="color:var(--t2)">"Générer"</strong>.</span></div>
+          <div class="out-acts" id="outActs" style="display:none">
+            <button class="btn-copy" id="cpyBtn" onclick="copyIt()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copier le prompt
+            </button>
+            <button class="btn-regen" onclick="generate()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-3.82"/></svg>
+              Variante
+            </button>
+          </div>
+          <div class="ecap" id="eGate" style="display:none">
+            <h4>🎁 Pack de 50 prompts experts offert</h4>
+            <p>Entrez votre email et recevez notre sélection des meilleurs prompts pour freelances.</p>
+            <div class="erow"><input type="email" id="eIn" placeholder="votre@email.com"/><button onclick="sub()">Recevoir →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" class="cmp-sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-lbl">📊 Comparatif</div>
+      <h2 class="sec-title">Outils de rédaction IA<br/>— verdict 2026</h2>
+      <p class="sec-sub">Comparatif objectif sur les critères qui comptent vraiment pour les freelances.</p>
+    </div>
+    <div class="tbl-wrap rv">
+      <table>
+        <thead><tr><th>Outil</th><th>Prix/mois</th><th>Qualité</th><th>SEO intégré</th><th>Langues</th><th>API</th><th>Essai gratuit</th><th>Note</th><th></th></tr></thead>
+        <tbody>
+          <tr class="best-r">
+            <td><div class="td-app"><div class="td-logo"><img src="https://logo.clearbit.com/jasper.ai" alt="Jasper" onerror="this.parentNode.innerHTML='✍️'"/></div>Jasper AI<span class="best-t">Best pick</span></div></td>
+            <td class="pv">39€</td><td><span class="ck">✓</span> Excellente</td><td><span class="ck">✓</span></td><td>30+</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span> 7 jours</td><td class="sc">4.8</td>
+            <td><button class="mbtn" onclick="affil('jasper')">Essayer →</button></td>
+          </tr>
+          <tr>
+            <td><div class="td-app"><div class="td-logo"><img src="https://logo.clearbit.com/openai.com" alt="OpenAI" onerror="this.parentNode.innerHTML='🤖'"/></div>ChatGPT Plus</div></td>
+            <td class="pv">20€</td><td><span class="ck">✓</span> Très bonne</td><td><span class="xx">✗</span></td><td>50+</td><td><span class="ck">✓</span></td><td><span class="pt">~</span> Limité</td><td class="sc">4.7</td>
+            <td><button class="mbtn-g">Voir →</button></td>
+          </tr>
+          <tr>
+            <td><div class="td-app"><div class="td-logo" style="background:#fff;padding:2px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_AI_logo.svg/2048px-Claude_AI_logo.svg.png" alt="Claude" style="width:16px;height:16px;object-fit:contain" onerror="this.parentNode.style.background='var(--bg3)';this.parentNode.innerHTML='🧠'"/></div>Claude Pro</div></td>
+            <td class="pv">18€</td><td><span class="ck">✓</span> Excellente</td><td><span class="xx">✗</span></td><td>20+</td><td><span class="ck">✓</span></td><td><span class="pt">~</span> Limité</td><td class="sc">4.7</td>
+            <td><button class="mbtn-g">Voir →</button></td>
+          </tr>
+          <tr>
+            <td><div class="td-app"><div class="td-logo"><img src="https://logo.clearbit.com/copy.ai" alt="Copy.ai" onerror="this.parentNode.innerHTML='📋'"/></div>Copy.ai</div></td>
+            <td class="pv">36€</td><td><span class="pt">~</span> Bonne</td><td><span class="pt">~</span></td><td>25+</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span> Gratuit</td><td class="sc">4.1</td>
+            <td><button class="mbtn-g">Voir →</button></td>
+          </tr>
+          <tr>
+            <td><div class="td-app"><div class="td-logo"><img src="https://logo.clearbit.com/writesonic.com" alt="Writesonic" onerror="this.parentNode.innerHTML='📄'"/></div>Writesonic</div></td>
+            <td class="pv">16€</td><td><span class="pt">~</span> Correcte</td><td><span class="ck">✓</span></td><td>24+</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span> 10k mots</td><td class="sc">4.0</td>
+            <td><button class="mbtn-g">Voir →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="blog-sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-lbl">📰 Blog SEO</div>
+      <h2 class="sec-title">Guides &amp; Comparatifs</h2>
+      <p class="sec-sub">Articles testés, optimisés et directement actionnables pour freelances ambitieux.</p>
+    </div>
+    <div class="blog-grid">
+      <a href="#" class="bc rv">
+        <div class="bc-img"><div class="bc-gr" style="background:linear-gradient(135deg,#0f0a2a,#2d1b69)"></div><div class="bc-logos"><div class="bc-chip"><img src="https://logo.clearbit.com/jasper.ai" alt="Jasper" onerror="this.parentNode.innerHTML='✍️'"/></div><span class="bc-vs">VS</span><div class="bc-chip"><img src="https://logo.clearbit.com/openai.com" alt="ChatGPT" onerror="this.parentNode.innerHTML='🤖'"/></div><span class="bc-vs">VS</span><div class="bc-chip" style="font-size:1.1rem">🧠</div></div></div>
+        <div class="bc-body"><div class="bc-cat">Rédaction IA</div><div class="bc-title">Jasper vs ChatGPT vs Claude : lequel choisir en 2026 ?</div><div class="bc-excerpt">Comparatif complet sur 15 cas d'usage réels. Tests qualité, vitesse, prix et fonctionnalités SEO.</div><div class="bc-foot"><span class="bc-read">⏱ 8 min</span><span class="bc-arr">→</span></div></div>
+      </a>
+      <a href="#" class="bc rv">
+        <div class="bc-img"><div class="bc-gr" style="background:linear-gradient(135deg,#0f1a0a,#1a3d0e)"></div><div class="bc-logos"><div class="bc-chip"><img src="https://logo.clearbit.com/zapier.com" alt="Zapier" onerror="this.parentNode.innerHTML='⚡'"/></div><span class="bc-vs">+</span><div class="bc-chip"><img src="https://logo.clearbit.com/notion.so" alt="Notion" onerror="this.parentNode.innerHTML='📝'"/></div></div></div>
+        <div class="bc-body"><div class="bc-cat">Automatisation</div><div class="bc-title">10 automatisations Zapier qui m'ont économisé 15h/semaine</div><div class="bc-excerpt">Workflows concrets copiez-collez prêts pour automatiser prospection, devis et relances clients.</div><div class="bc-foot"><span class="bc-read">⏱ 12 min</span><span class="bc-arr">→</span></div></div>
+      </a>
+      <a href="#" class="bc rv">
+        <div class="bc-img"><div class="bc-gr" style="background:linear-gradient(135deg,#1a0a0f,#4a0020)"></div><div class="bc-logos"><div class="bc-chip"><img src="https://logo.clearbit.com/midjourney.com" alt="Midjourney" onerror="this.parentNode.innerHTML='🖼'"/></div><span class="bc-vs">VS</span><div class="bc-chip"><img src="https://logo.clearbit.com/canva.com" alt="Canva" onerror="this.parentNode.innerHTML='🎨'"/></div></div></div>
+        <div class="bc-body"><div class="bc-cat">Design IA</div><div class="bc-title">Midjourney vs DALL·E vs Canva AI : guide graphistes 2026</div><div class="bc-excerpt">Quel générateur d'images pour quel usage ? Prompts exemples, comparatif rendu, tarifs.</div><div class="bc-foot"><span class="bc-read">⏱ 10 min</span><span class="bc-arr">→</span></div></div>
+      </a>
+      <a href="#" class="bc rv">
+        <div class="bc-img"><div class="bc-gr" style="background:linear-gradient(135deg,#08101a,#0a2540)"></div><div class="bc-logos"><div class="bc-chip"><img src="https://logo.clearbit.com/github.com" alt="GitHub" onerror="this.parentNode.innerHTML='💻'"/></div><span class="bc-vs">VS</span><div class="bc-chip" style="font-size:1.1rem">🖱</div></div></div>
+        <div class="bc-body"><div class="bc-cat">Dev IA</div><div class="bc-title">GitHub Copilot vs Cursor vs Windsurf : comparatif dev 2026</div><div class="bc-excerpt">Quel assistant IA pour coder plus vite ? Tests sur projets réels, qualité, prix et ergonomie.</div><div class="bc-foot"><span class="bc-read">⏱ 11 min</span><span class="bc-arr">→</span></div></div>
+      </a>
+      <a href="#" class="bc rv">
+        <div class="bc-img"><div class="bc-gr" style="background:linear-gradient(135deg,#0a0f1a,#152060)"></div><div class="bc-logos"><div class="bc-chip"><img src="https://logo.clearbit.com/elevenlabs.io" alt="ElevenLabs" onerror="this.parentNode.innerHTML='🔊'"/></div><span class="bc-vs">+</span><div class="bc-chip"><img src="https://logo.clearbit.com/notion.so" alt="Notion" onerror="this.parentNode.innerHTML='📝'"/></div></div></div>
+        <div class="bc-body"><div class="bc-cat">Business freelance</div><div class="bc-title">Comment l'IA m'a aidé à doubler mon TJM en 6 mois</div><div class="bc-excerpt">Stratégie concrète : positionnement, outils, templates. Retour d'expérience après 12 mois.</div><div class="bc-foot"><span class="bc-read">⏱ 15 min</span><span class="bc-arr">→</span></div></div>
+      </a>
+      <a href="#" class="bc rv">
+        <div class="bc-img"><div class="bc-gr" style="background:linear-gradient(135deg,#0f0a00,#3d2800)"></div><div class="bc-logos"><div class="bc-chip"><img src="https://logo.clearbit.com/openai.com" alt="ChatGPT" onerror="this.parentNode.innerHTML='🤖'"/></div><span class="bc-vs">+</span><div class="bc-chip"><img src="https://logo.clearbit.com/jasper.ai" alt="Jasper" onerror="this.parentNode.innerHTML='✍️'"/></div></div></div>
+        <div class="bc-body"><div class="bc-cat">Prospection</div><div class="bc-title">50 prompts ChatGPT pour décrocher des clients (exemples)</div><div class="bc-excerpt">La collection la plus complète : emails, LinkedIn, propositions, relances. Copié-collé prêt.</div><div class="bc-foot"><span class="bc-read">⏱ 6 min</span><span class="bc-arr">→</span></div></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="rv"><button class="btn-sec">Voir tous les articles →</button></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="nl-sec">
+  <div class="nl-box rv">
+    <div>
+      <h2>Ne ratez aucun outil qui peut<br/>changer votre business</h2>
+      <p>Rejoignez 12 000+ freelances qui reçoivent chaque semaine la sélection des meilleurs outils IA, tips et guides pratiques.</p>
+      <ul class="nl-perks">
+        <li>1 sélection d'outils IA par semaine</li>
+        <li>Guides pratiques exclusifs</li>
+        <li>Comparatifs approfondis en avant-première</li>
+        <li>Prompts exclusifs pour votre métier</li>
+      </ul>
+      <div class="sp">
+        <div class="sp-faces">
+          <div class="sp-face" style="background:linear-gradient(135deg,#f59e0b,#d97706)">M</div>
+          <div class="sp-face" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">A</div>
+          <div class="sp-face" style="background:linear-gradient(135deg,#10b981,#059669)">S</div>
+          <div class="sp-face" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">T</div>
+        </div>
+        <span class="sp-txt">Rejoignez <strong>12 482</strong> freelances abonnés</span>
+      </div>
+    </div>
+    <div>
+      <div class="nl-form">
+        <input class="nl-in" type="text" placeholder="Votre prénom"/>
+        <input class="nl-in" type="email" id="nlE" placeholder="votre@email.com"/>
+        <button class="nl-btn" onclick="nlSub()">Rejoindre gratuitement →</button>
+        <p class="nl-note">📧 1 email/semaine · 0 spam · Désabonnement en 1 clic</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-logo-icon">⚡</div>Nomade<span>AI</span></div>
+        <p class="ft-about">L'arsenal IA du freelance moderne. Comparatifs honnêtes, guides pratiques et outils gratuits pour booster votre productivité.</p>
+        <div class="ft-socials"><a class="soc" href="#">𝕏</a><a class="soc" href="#">in</a><a class="soc" href="#">▶</a><a class="soc" href="#">📧</a></div>
+      </div>
+      <div><h5>Outils IA</h5><ul class="ft-links"><li><a href="#">Rédaction IA</a></li><li><a href="#">Design IA</a></li><li><a href="#">Productivité</a></li><li><a href="#">Automatisation</a></li><li><a href="#">Voix &amp; Audio</a></li><li><a href="#">Développement</a></li></ul></div>
+      <div><h5>Ressources</h5><ul class="ft-links"><li><a href="#">Blog SEO</a></li><li><a href="#">Comparatifs</a></li><li><a href="#">Générateur prompts</a></li><li><a href="#">Templates</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Podcast</a></li></ul></div>
+      <div><h5>À propos</h5><ul class="ft-links"><li><a href="#">Notre méthode</a></li><li><a href="#">Politique éditoriale</a></li><li><a href="#">Contact</a></li><li><a href="#">Mentions légales</a></li><li><a href="#">Programme affiliation</a></li><li><a href="#">CGU / RGPD</a></li></ul></div>
+    </div>
+    <div class="ft-bottom">
+      <p class="ft-copy">© 2026 NomadeAI · Fait avec ❤️ pour la communauté freelance</p>
+      <p class="ft-affil">⚠️ Ce site contient des liens d'affiliation. Nos avis restent 100% indépendants.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+// REVEAL
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// NAV
+function go(id){const el=document.querySelector(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+
+// FILTER
+function filt(btn,cat){
+  document.querySelectorAll('.filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.tc').forEach(c=>{c.style.display=(cat==='all'||c.dataset.c.includes(cat))?'':'none'});
+}
+
+// AFFIL
+const AFFIL={jasper:'https://jasper.ai',notion:'https://notion.so',canva:'https://canva.com',openai:'https://openai.com',midjourney:'https://midjourney.com',elevenlabs:'https://elevenlabs.io',zapier:'https://zapier.com',github:'https://github.com/features/copilot'};
+function affil(t){toast('🚀 Redirection vers '+t+'...')}
+
+// GENERATOR
+const PROMPTS={
+  graphiste:{prospection:{pro:`Tu es un graphiste expert spécialisé en branding et identité visuelle.\n\nMission : Rédiger un email de prospection B2B pour une entreprise [SECTEUR] qui vient d'être lancée ou repositionnée.\n\nStructure imposée :\n1. Accroche : observation spécifique sur leur identité visuelle actuelle\n2. Problème : 2-3 points précis que tu pourrais résoudre\n3. Preuve sociale : client similaire + résultat chiffré\n4. CTA : proposition d'appel de 20 min, sans friction\n\nContraintes :\n- Maximum 150 mots\n- Ton professionnel, orienté valeur\n\nCommence directement par l'email.`,
+  warm:`Tu es un graphiste freelance avec un univers créatif fort.\n\nRédige un email chaleureux et authentique pour prospecter [ENTREPRISE]. Montre ta curiosité pour leur projet, partage une vision créative différente, propose un échange sans pression. Ton humain, sincère, mémorable. 120 mots max.`,
+  sharp:`Tu es un DA avec 10 ans d'expérience. Rédige un email percutant pour [MARQUE] dont l'identité visuelle ne convertit pas. Sois direct, audacieux, propose une vision concrète. Pas de politesse inutile. 100 mots max.`},
+  contenu:{pro:`Tu es un graphiste professionnel créant du contenu LinkedIn.\n\nGénère 5 idées de posts pour montrer ton expertise en branding.\n\nPour chaque idée :\n- Hook (1ère ligne accrocheur)\n- Angle narratif (problème → solution → résultat)\n- Format recommandé (carousel, texte, image)\n- 5 hashtags pertinents\n\nThèmes : transformation avant/après, erreurs courantes, process créatif, tendances 2026.`}},
+  redacteur:{prospection:{pro:`Tu es un rédacteur web SEO expert.\n\nRédige un email de prospection pour [ENTREPRISE] du secteur [SECTEUR] dont le blog n'est pas optimisé.\n\nStructure :\n1. Accroche : donnée précise sur leur trafic potentiel perdu\n2. Valeur : trafic, leads, autorité que tu peux apporter\n3. Preuve : exemple client avec résultats chiffrés\n4. CTA : audit SEO gratuit de 30 min\n\nMaximum 180 mots. Ton expert, orienté ROI.`,
+  sharp:`Copywriter expert. Email froid percutant pour startup B2B.\nRègle : ouverture statistique choc + point de douleur précis + solution directe + CTA offre limitée.\nZéro blabla. 100 mots max.`},
+  contenu:{edu:`Tu es un rédacteur web expert.\n\nGénère un plan détaillé pour un article SEO de 2000 mots sur "[SUJET]".\n\nDélivrables :\n- H1 optimisé + mot-clé principal\n- Méta description 155 chars max\n- Architecture H2/H3 avec mots-clés secondaires\n- Angle différenciant vs concurrence\n- 3 sources d'autorité\n- CTA final\n- Intention de recherche\n\n[Remplacez [SUJET] par votre sujet réel]`}},
+  developpeur:{prospection:{pro:`Tu es un développeur full-stack freelance.\n\nCrée une proposition commerciale pour [CLIENT] / [SECTEUR] qui veut moderniser son application.\n\nInclus :\n1. Diagnostic des besoins techniques\n2. Stack recommandée + justification\n3. Phases avec livrables clairs\n4. Timeline réaliste\n5. Garanties et modalités\n\nTon expert accessible aux non-développeurs.`},
+  automatiser:{pro:`Tu es expert en automatisation.\n\nAnalyse ce process et propose le workflow optimal :\nProcess : [DÉCRIRE ICI]\n\nFournis :\n1. Mapping du process actuel (étapes, temps, outils)\n2. Solution (Zapier / Make / n8n / custom)\n3. APIs et outils nécessaires\n4. Configuration ou pseudo-code\n5. Temps économisé / semaine\n6. ROI vs coût\n\n[Décrivez votre process en détail]`}},
+  consultant:{prospection:{pro:`Tu es consultant expert en [DOMAINE].\n\nRédige email + proposition de valeur pour [ENTREPRISE] face à [PROBLÈME].\n\nL'email doit :\n- Démontrer une compréhension fine de leur problématique\n- Positionner ta solution comme différenciante\n- Présenter une méthodologie en 3 étapes\n- Citer des résultats mesurables similaires\n- Proposer un appel diagnostic gratuit 45 min\n\nObjectif : obtenir un RDV, pas vendre le service.`},
+  analyse:{edu:`Tu es consultant senior.\n\nAnalyse ce brief et produis un diagnostic structuré :\nBrief : [COLLER LE BRIEF ICI]\n\nDélivrables :\n1. Enjeux principaux (5 points max)\n2. Questions de clarification\n3. Risques identifiés\n4. Approche recommandée + timeline\n5. KPIs de succès mesurables\n6. Budget estimatif`}},
+  photographe:{prospection:{warm:`Tu es photographe/vidéaste professionnel avec un univers fort.\n\nRédige un message chaleureux pour prospecter [MARQUE] / [SECTEUR] qui a besoin de contenu visuel.\n\nApproche : humaine, avec une vraie vision de leur univers. Propose un shooting "test" découverte. Montre ta sensibilité et ta compréhension de leur audience.\n\n[Personnalisez avec la marque et le secteur]`}},
+  marketeur:{contenu:{creative:`Tu es growth hacker / marketeur digital.\n\nCrée une stratégie de contenu sur 30 jours pour [MARQUE] / [SECTEUR].\n\nPlan mensuel :\n- 4 thèmes éditoriaux\n- 1 contenu long format/semaine\n- 3 posts réseaux sociaux/semaine (LinkedIn + Instagram)\n- 1 newsletter mensuelle\n- 2 lead magnets\n\nPour chaque contenu : angle, format, plateforme, objectif, CTA.\nIntégrer formats tendance 2026 et hooks viraux.`}},
+  formateur:{contenu:{edu:`Tu es formateur expert / créateur de cours.\n\nGénère le plan complet d'une formation sur "[SUJET]" pour [PROFIL CIBLE].\n\nStructure :\n- Titre optimisé (SEO + conversion)\n- 5 objectifs pédagogiques SMART\n- 6-8 modules (titre, contenu, format, exercice)\n- Évaluation finale\n- Arguments de vente\n- Prix et structure tarifaire recommandés\n\n[Remplacez les variables avant utilisation]`}}
+};
+
+let genCount=0;
+function generate(){
+  const m=document.getElementById('metier').value;
+  const o=document.getElementById('objectif').value;
+  const t=document.getElementById('ton').value;
+  const ctx=document.getElementById('ctx').value.trim();
+  if(!m||!o){toast('⚠️ Choisissez votre métier et objectif');return}
+  genCount++;
+  const box=document.getElementById('outbox');
+  const acts=document.getElementById('outActs');
+  const gate=document.getElementById('eGate');
+  const cc=document.getElementById('cc');
+  box.className='out-box';
+  box.innerHTML='<span style="color:var(--gold)">⚡ Génération en cours...</span>';
+  setTimeout(()=>{
+    let text=getP(m,o,t);
+    if(ctx)text+=`\n\nContexte spécifique : ${ctx}`;
+    box.textContent=text;
+    box.classList.add('live');
+    cc.textContent=text.length+' chars';
+    acts.style.display='flex';
+    if(genCount>=3)gate.style.display='block';
+  },700);
+}
+function getP(m,o,t){
+  try{
+    const tMap={pro:'pro',warm:'warm',sharp:'sharp',creative:'creative',edu:'edu'};
+    const tk=tMap[t]||'pro';
+    return PROMPTS[m]?.[o]?.[tk]||PROMPTS[m]?.[o]?.pro||fallback(m,o,t);
+  }catch(e){return fallback(m,o,t)}
+}
+function fallback(m,o,t){
+  const ml={graphiste:'graphiste/DA',redacteur:'rédacteur web',developpeur:'développeur freelance',consultant:'consultant',photographe:'photographe',marketeur:'marketeur digital',formateur:'formateur'}[m]||m;
+  const ol={prospection:'rédiger un email de prospection percutant',devis:'créer une proposition commerciale',contenu:'générer du contenu à forte valeur',presentation:'préparer une présentation client',automatiser:'automatiser un process',idees:'générer des idées créatives',analyse:'analyser un brief client',onboarding:'onboarder un nouveau client'}[o]||o;
+  return `Tu es un ${ml} expérimenté.\n\nMission : ${ol}.\n\nInstructions :\n1. Identifie précisément le besoin de ton interlocuteur\n2. Présente ta valeur ajoutée de façon concrète et chiffrée\n3. Structure de manière logique et persuasive\n4. Adapte le vocabulaire à ton audience\n5. Termine par une action claire et à faible friction\n\nContraintes :\n- Sois spécifique, pas générique\n- Chaque phrase doit apporter de la valeur\n- Maximum 250 mots\n\nContexte : [Ajoutez vos informations ici]`;
+}
+async function copyIt(){
+  const t=document.getElementById('outbox').textContent;
+  if(!t||t.includes('apparaîtra'))return;
+  try{
+    await navigator.clipboard.writeText(t);
+    const btn=document.getElementById('cpyBtn');
+    btn.classList.add('ok');
+    btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copié !';
+    setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copier le prompt';},2500);
+    toast('✓ Prompt copié dans le presse-papier !');
+  }catch(e){toast('⚠️ Sélectionnez et copiez manuellement')}
+}
+function sub(){
+  const e=document.getElementById('eIn').value;
+  if(!e||!e.includes('@')){toast('⚠️ Email invalide');return}
+  document.getElementById('eGate').innerHTML='<div style="color:var(--green);font-weight:600;padding:.75rem;text-align:center">✅ Parfait ! Vérifiez votre boîte mail dans quelques minutes.</div>';
+  toast('🎁 Pack de prompts envoyé !');
+}
+function nlSub(){
+  const e=document.getElementById('nlE').value;
+  if(!e||!e.includes('@')){toast('⚠️ Email invalide');return}
+  toast('✅ Bienvenue dans la communauté NomadeAI !');
+  document.getElementById('nlE').value='';
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
